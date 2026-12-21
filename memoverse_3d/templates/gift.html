@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{{ invite.name }} — 3D Галерея</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <audio id="bg-music" src="/static/music/bg.mp3" loop preload="auto"></audio>
+
+    <div id="intro-overlay">
+        <canvas id="intro-particles"></canvas>
+        <div id="intro-content" class="hidden">
+            <div class="flower">✿</div>
+            <h1 id="intro-name">{{ invite.name }}</h1>
+            <button id="open-btn">Ашу</button>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="top-bar">
+        <button id="music-toggle-btn" type="button" class="top-link">🔊 Музыка</button>
+        <a href="/edit" class="top-link">Баптау</a>
+    </div>
+
+    <div id="finale-toast" class="hidden" style="position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(22,18,36,0.82);color:#fff7e6;border:1px solid rgba(244,196,78,0.6);padding:12px 20px;border-radius:14px;backdrop-filter:blur(8px);text-align:center;max-width:90vw;">
+        <div id="finale-toast-text"></div>
+        <button id="replay-fireworks-btn" type="button" style="margin-top:8px;padding:6px 14px;border-radius:999px;border:none;background:#f4c44e;color:#1b1326;font-weight:600;cursor:pointer;">🎆 Тағы да салют</button>
+    </div>
+
+    <div id="mobile-controls">
+        <div class="dpad">
+            <button data-key="w">▲</button>
+            <div class="dpad-row">
+                <button data-key="a">◀</button>
+                <button data-key="s">▼</button>
+                <button data-key="d">▶</button>
+            </div>
+        </div>
+        <button id="next-room-quick" class="pill-btn">Келесі бөлме ➜</button>
+    </div>
+
+    <div id="modal" class="hidden">
+        <div class="modal-card">
+            <button id="close-modal">✕</button>
+            <img id="modal-img" class="hidden" src="" alt="">
+            <h2 id="modal-title"></h2>
+            <p id="modal-text"></p>
+            <div id="modal-actions" class="modal-actions"></div>
+        </div>
+    </div>
+
+    <script>
+        window.INVITE_DATA = {{ invite | tojson }};
+    </script>
+    <script src="/static/js/scene.js"></script>
+</body>
+</html>

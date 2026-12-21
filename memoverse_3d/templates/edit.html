@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Баптау</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="edit-body">
+    <form class="edit-card" method="post" action="/edit" enctype="multipart/form-data">
+        <h1>Бөлмелерді баптау</h1>
+
+        <label>Есімі
+            <input type="text" name="name" value="{{ invite.name }}" required>
+        </label>
+
+        <label>1-бөлме (Амандасу) тақырыбы
+            <input type="text" name="room1_title" value="{{ invite.room1_title }}" required>
+        </label>
+        <label>1-бөлме мәтіні
+            <textarea name="room1_text" rows="2" required>{{ invite.room1_text }}</textarea>
+        </label>
+
+        <label>2-бөлме (Шақыру) тақырыбы
+            <input type="text" name="room2_title" value="{{ invite.room2_title }}" required>
+        </label>
+        <label>2-бөлме мәтіні
+            <textarea name="room2_text" rows="2" required>{{ invite.room2_text }}</textarea>
+        </label>
+
+        <label>3-бөлме (Коньки / Боулинг) тақырыбы
+            <input type="text" name="room3_title" value="{{ invite.room3_title }}" required>
+        </label>
+        <label>3-бөлме мәтіні
+            <textarea name="room3_text" rows="2" required>{{ invite.room3_text }}</textarea>
+        </label>
+
+        <label>Фотолар (6 суретке дейін)
+            <input type="file" name="photos" accept="image/*" multiple>
+        </label>
+
+        <div class="edit-actions">
+            <button type="submit" class="btn-primary">Сақтау</button>
+            <a href="/" class="btn-secondary link-btn">Галереяға</a>
+        </div>
+    </form>
+</body>
+</html>

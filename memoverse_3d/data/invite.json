@@ -1,0 +1,17 @@
+{
+  "name": "❤️Жібек❤️",
+  "room1_title": "Сәлем, Жібек! 👋",
+  "room1_text": "Бұл шағын 3D галереяны сен үшін арнайы жасадым. Ішіндегі бөлмелерді аралап көрші.",
+  "room2_title": "Кездесуге шақыру",
+  "room2_text": "Жібек, 22-сі кешкі 18:00 бірге уақыт өткізейік! Барасың ба?",
+  "room3_title": "Қайда барайық?",
+  "room3_text": "Екеуінің бірін таңда: коньки тебу ме, әлде боулинг ойнау ма?",
+  "photos": [
+    "/static/photos/1.jpeg",
+    "/static/photos/2.jpeg",
+    "/static/photos/3.jpeg",
+    "/static/photos/4.jpeg",
+    "/static/photos/5.jpeg",
+    "/static/photos/6.jpeg"
+  ]
+}

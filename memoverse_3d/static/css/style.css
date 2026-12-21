@@ -1,0 +1,93 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { overflow: hidden; font-family: 'Segoe UI', sans-serif; background: #120c1b; color: #fff; touch-action: none; }
+
+#canvas-container { width: 100vw; height: 100vh; }
+
+#intro-overlay {
+    position: fixed; inset: 0; z-index: 40;
+    background: radial-gradient(circle at 50% 45%, #2b183a 0%, #0d0814 78%);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease;
+}
+#intro-overlay.fade-out { opacity: 0; pointer-events: none; }
+#intro-particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#intro-content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    animation: fadeUp 0.7s ease forwards;
+}
+.flower { font-size: 62px; color: #f7e6ff; text-shadow: 0 0 26px rgba(236, 184, 255, 0.85); }
+#intro-name { font-size: clamp(34px, 8vw, 54px); font-weight: 500; letter-spacing: 2px; }
+#open-btn {
+    margin-top: 8px; padding: 12px 36px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.14);
+    color: #fff; font-size: 16px; cursor: pointer;
+}
+#open-btn:hover { background: #9b2c3b; border-color: #9b2c3b; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#top-bar { position: fixed; top: 14px; right: 14px; z-index: 20; }
+.top-link {
+    display: inline-block; padding: 8px 14px; border-radius: 999px;
+    background: rgba(18, 12, 27, 0.68); color: #fff; text-decoration: none; font-size: 13px;
+}
+
+#mobile-controls {
+    position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 20;
+    display: flex; align-items: flex-end; justify-content: space-between; pointer-events: none;
+}
+.dpad { display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: auto; }
+.dpad-row { display: flex; gap: 6px; }
+.dpad button {
+    width: 46px; height: 46px; border-radius: 12px; border: none;
+    background: rgba(18, 12, 27, 0.68); color: #fff; font-size: 16px; cursor: pointer;
+}
+.pill-btn {
+    pointer-events: auto; padding: 12px 18px; border-radius: 999px; border: none;
+    background: #9b2c3b; color: #fff; font-size: 14px; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+}
+
+#modal {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0, 0, 0, 0.58);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+#modal.hidden, .hidden { display: none !important; }
+.modal-card {
+    background: #fcfaf8; color: #222; width: min(460px, 100%);
+    padding: 26px; border-radius: 16px; position: relative; text-align: center;
+}
+#close-modal {
+    position: absolute; top: 10px; right: 12px; border: none; background: transparent;
+    font-size: 20px; cursor: pointer; color: #555;
+}
+#modal-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+#modal-title { font-size: 21px; margin-bottom: 8px; }
+#modal-text { font-size: 15px; line-height: 1.6; color: #444; }
+.modal-actions { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary, .btn-secondary, .link-btn {
+    padding: 10px 18px; border-radius: 10px; border: none; font-size: 14px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+}
+.btn-primary { background: #9b2c3b; color: #fff; }
+.btn-secondary { background: #e8e2dc; color: #222; }
+
+body.edit-body { overflow: auto; touch-action: auto; display: flex; justify-content: center; padding: 20px; }
+.edit-card {
+    width: min(560px, 100%); background: #1e162b; padding: 24px; border-radius: 16px;
+    display: flex; flex-direction: column; gap: 14px;
+}
+.edit-card h1 { font-size: 22px; }
+.edit-card label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #e5d8f0; }
+.edit-card input, .edit-card textarea {
+    padding: 10px 12px; border-radius: 10px; border: 1px solid #3c2d54;
+    background: #120c1b; color: #fff; font-family: inherit;
+}
+.edit-actions { display: flex; gap: 10px; margin-top: 6px; }
