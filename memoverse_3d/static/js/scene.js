@@ -572,7 +572,7 @@ function showStationModal(st) {
         skate.textContent = 'Коньки ⛸️';
         skate.onclick = () => finishChoice(
             'Коньки ⛸️',
-            'Керемет! Мұз айдынында кездескенше ⛸️ Жаңа жылыңмен, Жібек!'
+            'Керемет! Мұз айдынында кездескенше ⛸️'
         );
 
         const bowl = document.createElement('button');
@@ -580,7 +580,7 @@ function showStationModal(st) {
         bowl.textContent = 'Боулинг 🎳';
         bowl.onclick = () => finishChoice(
             'Боулинг 🎳',
-            'Керемет! Боулингте кездескенше 🎳 Жаңа жылыңмен, Жібек!'
+            'Керемет! Боулингте кездескенше 🎳'
         );
         modalActions.append(skate, bowl);
     }
